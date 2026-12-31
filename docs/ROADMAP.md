@@ -6,10 +6,13 @@ Situs lama menyampaikan tiga hal: **pengalaman tinggi**, layanan
 **comprehensive**, dan perencanaan pajak yang **efektif & efisien sesuai
 ketentuan yang berlaku**. Desain refactor menerjemahkannya menjadi:
 
-- **Navy dalam + emas hangat** — institusi keuangan yang tepercaya dan
-  mapan, bukan warna startup generik.
-- **Serif otoritatif (Fraunces) + sans bersih (Inter)** — kesan
-  profesional/hukum di judul, kejelasan praktis di isi.
+- **Ledger editorial ("buku besar")** — kertas datar, tinta nyaris
+  hitam, hairline rules, angka mono tabular, satu aksen merah meterai
+  yang dipakai hemat; tipografi Archivo + IBM Plex Mono + Newsreader.
+  Arah ini berbasis referensi firma profesional nyata (Mishcon de Reya,
+  Tax Foundation, PajakKu/KlikPajak) — detail & sumbernya di
+  [`DESIGN.md`](DESIGN.md). Arah lama "navy + emas" diganti karena
+  terasa generik.
 - **Banyak ruang napas, kartu rapi, angka kepercayaan (20+ tahun, 3 founder)** —
   ketelitian dan keteraturan, nilai yang dijual perusahaan ini.
 - **WhatsApp menonjol tapi sopan** — mengikuti kebiasaan situs asli

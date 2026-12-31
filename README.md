@@ -22,8 +22,9 @@ ketentuan yang berlaku**.
 | Kontak (form → inbox CMS) | `kontak.html` |
 | CMS demo | `admin/index.html` |
 
-Desain: navy + emas, serif *Fraunces* + *Inter* — lihat alasan lengkapnya di
-[`docs/ROADMAP.md`](docs/ROADMAP.md#filosofi-desain-dari-konten-situs-asli).
+Desain: ledger editorial berbasis referensi firma profesional nyata
+(Mishcon de Reya, Tax Foundation, PajakKu/KlikPajak) — sistem & sumbernya di
+[`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Menjalankan lokal
 
@@ -82,6 +83,7 @@ tools/serve.mjs             ← server statis lokal (Node/Bun, nol dependensi)
 server/schema.sql           ← skema SQLite fase backend (belum aktif)
 server/README.md            ← rencana API Bun + SQLite
 docs/ROADMAP.md             ← filosofi desain & tahapan pengembangan
+docs/DESIGN.md              ← referensi & sistem desain (ledger editorial)
 .github/workflows/pages.yml ← deploy GitHub Pages
 ```
 

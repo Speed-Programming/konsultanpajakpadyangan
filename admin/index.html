@@ -7,8 +7,8 @@
 <meta name="description" content="Prototype CMS dummy PTC: kelola artikel, layanan, pesan masuk, dan pengaturan situs. Fase statis — data tersimpan di browser.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/admin.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/admin.css?v=3">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
       <input id="login-pass" type="password" placeholder="apa saja untuk demo" autocomplete="current-password">
     </div>
     <button class="btn btn-gold btn-block" type="submit">Masuk ke CMS</button>
-    <div class="demo-hint">⚠️ <strong>Mode demo:</strong> username &amp; password apa saja bisa masuk. Jangan pakai kredensial asli. Login produksi nanti wajib autentikasi server (hash password + session) — lihat <code>docs/ROADMAP.md</code>.</div>
+    <div class="demo-hint"><strong>Mode demo:</strong> username &amp; password apa saja bisa masuk. Jangan pakai kredensial asli. Login produksi nanti wajib autentikasi server (hash password + session) — lihat <code>docs/ROADMAP.md</code>.</div>
     <p style="margin-top:1rem;font-size:.85rem"><a href="../index.html" style="font-weight:700;color:var(--navy-900)">← Kembali ke website</a></p>
   </form>
 </div>
@@ -61,7 +61,7 @@
         Pengaturan
       </a>
       <div class="spacer"></div>
-      <div class="badge-demo">🎨 Prototype dummy<br>Data hanya di browser ini.<br>Produksi: Bun + SQLite.</div>
+      <div class="badge-demo">Prototype dummy<br>Data hanya di browser ini.<br>Produksi: Bun + SQLite.</div>
       <a class="side-link" href="../index.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
         Lihat Website
@@ -170,8 +170,8 @@
           <h2>Data &amp; Cadangan</h2>
           <p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem">Fase statis: data hidup di localStorage browser. Export JSON untuk backup/pindah perangkat, import untuk memulihkan. Fase produksi nanti data sama dipindah ke SQLite lewat API — struktur JSON ini yang menjadi seed-nya.</p>
           <div style="display:flex;gap:.7rem;flex-wrap:wrap">
-            <button id="btn-export" class="btn btn-navy btn-sm" type="button">⬇ Export JSON</button>
-            <button id="btn-import" class="btn btn-ghost btn-sm" type="button">⬆ Import JSON</button>
+            <button id="btn-export" class="btn btn-navy btn-sm" type="button">Export JSON</button>
+            <button id="btn-import" class="btn btn-ghost btn-sm" type="button">Import JSON</button>
             <input id="import-file" type="file" accept="application/json,.json" class="hidden">
             <button id="btn-reset" class="btn btn-danger btn-sm" type="button">Reset ke Data Awal</button>
           </div>
