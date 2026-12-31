@@ -85,6 +85,15 @@ docs/ROADMAP.md             ← filosofi desain & tahapan pengembangan
 .github/workflows/pages.yml ← deploy GitHub Pages
 ```
 
+## Asset visual
+
+Foto tim, foto kantor, dan ilustrasi dari situs lama disimpan lokal di
+`assets/images/` (file arsip tema lama ada di `assets/images/legacy/`).
+Inventaris lengkap — file lokal, URL sumber asli, pemakaian, dan daftar
+yang belum terunduh — ada di [`docs/ASSETS.md`](docs/ASSETS.md). Field
+`image` pada artikel/layanan mengatur cover; di CMS demo bisa diubah
+lewat form Artikel → *Cover Image*.
+
 ## Fase berikutnya (ringkas)
 
 Bun + SQLite tanpa framework, auth sungguhan, form kontak tersimpan di

@@ -144,6 +144,7 @@
     $("#f-date").value = a ? a.date : new Date().toISOString().slice(0, 10);
     $("#f-status").value = a ? a.status : "draft";
     $("#f-excerpt").value = a ? a.excerpt : "";
+    $("#f-image").value = a && a.image ? a.image : "";
     $("#f-body").value = a ? a.body.join("\n\n") : "";
     $("#article-modal").classList.add("open");
   }
@@ -159,7 +160,7 @@
     var data = {
       title: title, category: $("#f-category").value.trim() || "Edukasi",
       date: $("#f-date").value || new Date().toISOString().slice(0, 10),
-      status: $("#f-status").value, excerpt: $("#f-excerpt").value.trim(),
+      status: $("#f-status").value, excerpt: $("#f-excerpt").value.trim(), image: $("#f-image").value.trim(),
       body: body.length ? body : [$("#f-body").value.trim() || "(belum ada isi)"]
     };
     var list = Store.getArticles();

@@ -36,7 +36,7 @@
       }
       listHost.innerHTML = filtered.map(function (a) {
         return '<article class="article-card">' +
-          '<div class="article-cover"><span class="cat">' + PTC.esc(a.category) + '</span>' + (ICONS.article || "") + '</div>' +
+          '<div class="article-cover">' + (a.image ? '<img class="' + (/\.png$/i.test(a.image) ? 'contain' : '') + '" src="' + PTC.esc(a.image) + '" alt="" loading="lazy">' : (ICONS.article || "")) + '<span class="cat">' + PTC.esc(a.category) + '</span></div>' +
           '<div class="article-body"><time>' + PTC.formatDate(a.date) + '</time>' +
           '<h3>' + PTC.esc(a.title) + '</h3><p>' + PTC.esc(a.excerpt) + '</p>' +
           '<a class="card-link" href="artikel-detail.html?slug=' + encodeURIComponent(a.slug) + '">Baca Selengkapnya</a></div>' +
@@ -64,6 +64,7 @@
         '<span class="tag">' + PTC.esc(article.category) + '</span>' +
         '<h1>' + PTC.esc(article.title) + '</h1>' +
         '<div class="meta"><span>' + PTC.formatDate(article.date) + '</span><span>·</span><span>Tim PTC</span></div>' +
+        (/\.jpe?g$/i.test(article.image || "") ? '<img class="article-hero-img" src="' + PTC.esc(article.image) + '" alt="' + PTC.esc(article.title) + '">' : "") +
         '<div class="article-content">' +
           article.body.map(function (p) { return "<p>" + PTC.esc(p) + "</p>"; }).join("") +
         '</div>' +
@@ -83,7 +84,7 @@
     var services = PTC.Store.getServices();
     svcHost.innerHTML = services.map(function (s) {
       return '<article class="service-card" id="' + PTC.esc(s.slug) + '">' +
-        '<div class="service-icon">' + (ICONS[s.icon] || ICONS.brief || "") + '</div>' +
+        (s.image ? '<img class="service-img' + (/\.jpe?g$/i.test(s.image) ? ' photo' : '') + '" src="' + PTC.esc(s.image) + '" alt="' + PTC.esc(s.title) + '" loading="lazy">' : '<div class="service-icon">' + (ICONS[s.icon] || ICONS.brief || "") + '</div>') +
         '<h3>' + PTC.esc(s.title) + '</h3><p>' + PTC.esc(s.desc) + '</p>' +
         '<p style="margin-top:.6rem">' + PTC.esc(s.short) + '</p>' +
         '<a class="card-link" href="kontak.html">Konsultasikan Kebutuhan Ini</a></article>';

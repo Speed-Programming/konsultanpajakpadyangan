@@ -45,7 +45,7 @@
     var services = PTC.Store.getServices();
     host.innerHTML = services.map(function (s) {
       return '<article class="service-card reveal">' +
-        '<div class="service-icon">' + (ICONS[s.icon] || ICONS.brief) + '</div>' +
+        (s.image ? '<img class="service-img' + (/\.jpe?g$/i.test(s.image) ? ' photo' : '') + '" src="' + PTC.esc(s.image) + '" alt="' + PTC.esc(s.title) + '" loading="lazy">' : '<div class="service-icon">' + (ICONS[s.icon] || ICONS.brief) + '</div>') +
         '<h3>' + PTC.esc(s.title) + '</h3>' +
         '<p>' + PTC.esc(s.short) + '</p>' +
         '<a class="card-link" href="layanan.html#' + PTC.esc(s.slug) + '">Selengkapnya ' + ICONS.arrow + '</a>' +
@@ -61,7 +61,7 @@
       .sort(function (a, b) { return b.date.localeCompare(a.date); }).slice(0, 3);
     host.innerHTML = published.map(function (a) {
       return '<article class="article-card reveal">' +
-        '<div class="article-cover"><span class="cat">' + PTC.esc(a.category) + '</span>' + ICONS.article + '</div>' +
+        '<div class="article-cover">' + (a.image ? '<img class="' + (/\.png$/i.test(a.image) ? 'contain' : '') + '" src="' + PTC.esc(a.image) + '" alt="" loading="lazy">' : ICONS.article) + '<span class="cat">' + PTC.esc(a.category) + '</span></div>' +
         '<div class="article-body"><time>' + PTC.formatDate(a.date) + '</time>' +
         '<h3>' + PTC.esc(a.title) + '</h3><p>' + PTC.esc(a.excerpt) + '</p>' +
         '<a class="card-link" href="artikel-detail.html?slug=' + encodeURIComponent(a.slug) + '">Baca Selengkapnya</a></div>' +
