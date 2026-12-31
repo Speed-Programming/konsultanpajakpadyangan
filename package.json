@@ -1,0 +1,15 @@
+{
+  "name": "konsultanpajakpadyangan",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Website statis PTC Konsultan Pajak Padyangan + prototype CMS dummy (GitHub Pages). Backend Bun + SQLite direncanakan, belum aktif.",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "start": "node tools/serve.mjs",
+    "check": "node --check assets/js/data.js && node --check assets/js/main.js && node --check assets/js/artikel.js && node --check assets/js/cms.js && node --check tools/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

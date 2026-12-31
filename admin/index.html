@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CMS — PTC Konsultan Pajak Padyangan (Demo)</title>
+<meta name="description" content="Prototype CMS dummy PTC: kelola artikel, layanan, pesan masuk, dan pengaturan situs. Fase statis — data tersimpan di browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+
+<!-- ============ LOGIN DUMMY ============ -->
+<div id="login-wrap" class="login-wrap">
+  <form id="login-form" class="login-card">
+    <div class="mark">PTC</div>
+    <h1>CMS PTC — Demo</h1>
+    <p>Masuk untuk mencoba prototype pengelolaan konten. Fase ini masih <strong>statis/dummy</strong>: data tersimpan di localStorage browser Anda, bukan server.</p>
+    <div class="field">
+      <label for="login-user">Username</label>
+      <input id="login-user" type="text" placeholder="mis. admin" autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="login-pass">Password</label>
+      <input id="login-pass" type="password" placeholder="apa saja untuk demo" autocomplete="current-password">
+    </div>
+    <button class="btn btn-gold btn-block" type="submit">Masuk ke CMS</button>
+    <div class="demo-hint">⚠️ <strong>Mode demo:</strong> username &amp; password apa saja bisa masuk. Jangan pakai kredensial asli. Login produksi nanti wajib autentikasi server (hash password + session) — lihat <code>docs/ROADMAP.md</code>.</div>
+    <p style="margin-top:1rem;font-size:.85rem"><a href="../index.html" style="font-weight:700;color:var(--navy-900)">← Kembali ke website</a></p>
+  </form>
+</div>
+
+<!-- ============ APLIKASI CMS ============ -->
+<div id="app-wrap" class="hidden">
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark">PTC</span>
+        <span><strong>PTC CMS</strong><span>Demo · Statis</span></span>
+      </div>
+      <a class="side-link" href="#dashboard" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <a class="side-link" href="#artikel" data-page="artikel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+        Artikel
+      </a>
+      <a class="side-link" href="#layanan" data-page="layanan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg>
+        Layanan
+      </a>
+      <a class="side-link" href="#pesan" data-page="pesan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        Pesan Masuk
+      </a>
+      <a class="side-link" href="#pengaturan" data-page="pengaturan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 00-.14-1.4l2-1.55-2-3.46-2.35.95A7 7 0 0014.1 5L13.7 2.5h-3.4L9.9 5a7 7 0 00-2.4 1.54l-2.35-.95-2 3.46 2 1.55a7 7 0 000 2.8l-2 1.55 2 3.46 2.35-.95A7 7 0 009.9 19l.4 2.5h3.4l.4-2.5a7 7 0 002.4-1.54l2.35.95 2-3.46-2-1.55c.09-.46.14-.93.14-1.4z"/></svg>
+        Pengaturan
+      </a>
+      <div class="spacer"></div>
+      <div class="badge-demo">🎨 Prototype dummy<br>Data hanya di browser ini.<br>Produksi: Bun + SQLite.</div>
+      <a class="side-link" href="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        Lihat Website
+      </a>
+      <button id="logout-btn" class="side-link" type="button" style="background:none;border:0;text-align:left;width:100%">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+        Keluar
+      </button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 id="page-title">Dashboard</h1>
+          <p style="color:var(--muted);font-size:.88rem">PTC CMS prototype — perubahan langsung tampil di website (browser yang sama).</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-ghost btn-sm" href="../index.html" target="_blank" rel="noopener">Lihat Website ↗</a>
+          <a class="btn btn-ghost btn-sm" href="../artikel.html" target="_blank" rel="noopener">Halaman Artikel ↗</a>
+        </div>
+      </div>
+
+      <!-- ===== DASHBOARD ===== -->
+      <section id="page-dashboard">
+        <div class="cards">
+          <div class="stat"><strong id="stat-articles">0</strong><span>Total artikel</span></div>
+          <div class="stat"><strong id="stat-published">0</strong><span>Terbit (published)</span></div>
+          <div class="stat"><strong id="stat-services">0</strong><span>Layanan</span></div>
+          <div class="stat"><strong id="stat-messages">0</strong><span>Pesan masuk</span></div>
+        </div>
+        <div class="panel">
+          <h2>Artikel per Kategori</h2>
+          <div id="chart" class="bars"></div>
+          <p style="margin-top:2rem;font-size:.8rem;color:var(--muted)">Grafik dummy dari data artikel saat ini.</p>
+        </div>
+        <div class="panel">
+          <h2>Artikel Terbaru</h2>
+          <ul id="recent-list" style="list-style:none"></ul>
+        </div>
+        <div class="panel" style="background:#F5ECD2;border-color:var(--gold)">
+          <h2 style="font-size:1rem">Cara mencoba demo</h2>
+          <ol style="margin-left:1.2rem;color:var(--ink);font-size:.92rem;line-height:1.7">
+            <li>Di <strong>Artikel</strong>, buat/edit artikel → simpan → buka website, artikel langsung berubah.</li>
+            <li>Di <strong>Kontak</strong> website, kirim pesan → cek di <strong>Pesan Masuk</strong> sini.</li>
+            <li>Di <strong>Pengaturan</strong>, ubah judul hero/nomor WA → simpan → reload homepage.</li>
+            <li>Gunakan <strong>Export JSON</strong> untuk menyimpan cadangan data browser Anda.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===== ARTIKEL ===== -->
+      <section id="page-artikel" class="hidden">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;align-items:center;margin-bottom:1rem">
+            <h2 style="margin:0">Daftar Artikel</h2>
+            <button id="btn-new-article" class="btn btn-navy btn-sm" type="button">+ Artikel Baru</button>
+          </div>
+          <div class="toolbar">
+            <input id="article-search" type="search" placeholder="Cari judul atau kategori…" aria-label="Cari artikel">
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Judul / Slug</th><th>Kategori</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="articles-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== LAYANAN ===== -->
+      <section id="page-layanan" class="hidden">
+        <div style="display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;align-items:center;margin-bottom:1rem">
+          <h2>Layanan</h2>
+          <button id="btn-new-service" class="btn btn-navy btn-sm" type="button">+ Layanan Baru</button>
+        </div>
+        <div id="services-list"></div>
+        <p style="color:var(--muted);font-size:.85rem;margin-top:.6rem">Ikon tersedia: <code>shield, chart, scale, doc, grad, brief</code> — lihat <code>assets/js/main.js</code>.</p>
+      </section>
+
+      <!-- ===== PESAN ===== -->
+      <section id="page-pesan" class="hidden">
+        <h2 style="margin-bottom:1rem">Pesan Masuk</h2>
+        <div id="messages-list"></div>
+      </section>
+
+      <!-- ===== PENGATURAN ===== -->
+      <section id="page-pengaturan" class="hidden">
+        <form id="settings-form" class="panel">
+          <h2>Pengaturan Situs</h2>
+          <div class="two-col">
+            <div class="field"><label for="set-name">Nama Situs</label><input id="set-name" type="text"></div>
+            <div class="field"><label for="set-tagline">Tagline</label><input id="set-tagline" type="text"></div>
+          </div>
+          <div class="field"><label for="set-hero-title">Judul Hero (homepage, boleh HTML &lt;em&gt;)</label><input id="set-hero-title" type="text"></div>
+          <div class="field"><label for="set-hero-sub">Subjudul Hero</label><textarea id="set-hero-sub" rows="2"></textarea></div>
+          <div class="two-col">
+            <div class="field"><label for="set-wa">Nomor WhatsApp (format internasional, angka saja)</label><input id="set-wa" type="text" placeholder="62852…"></div>
+            <div class="field"><label for="set-email">Email</label><input id="set-email" type="email"></div>
+            <div class="field"><label for="set-address">Alamat / Area</label><input id="set-address" type="text"></div>
+            <div class="field"><label for="set-hours">Jam Operasional</label><input id="set-hours" type="text"></div>
+          </div>
+          <button class="btn btn-gold" type="submit">Simpan Pengaturan</button>
+        </form>
+
+        <div class="panel">
+          <h2>Data &amp; Cadangan</h2>
+          <p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem">Fase statis: data hidup di localStorage browser. Export JSON untuk backup/pindah perangkat, import untuk memulihkan. Fase produksi nanti data sama dipindah ke SQLite lewat API — struktur JSON ini yang menjadi seed-nya.</p>
+          <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+            <button id="btn-export" class="btn btn-navy btn-sm" type="button">⬇ Export JSON</button>
+            <button id="btn-import" class="btn btn-ghost btn-sm" type="button">⬆ Import JSON</button>
+            <input id="import-file" type="file" accept="application/json,.json" class="hidden">
+            <button id="btn-reset" class="btn btn-danger btn-sm" type="button">Reset ke Data Awal</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== MODAL ARTIKEL ===== -->
+<div id="article-modal" class="modal-back" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+  <form id="article-form" class="modal">
+    <h2 id="article-modal-title">Artikel Baru</h2>
+    <div class="field"><label for="f-title">Judul *</label><input id="f-title" type="text" required placeholder="Judul artikel"></div>
+    <div class="two-col">
+      <div class="field"><label for="f-category">Kategori</label><input id="f-category" type="text" placeholder="mis. Edukasi, PPN, UMKM"></div>
+      <div class="field"><label for="f-date">Tanggal</label><input id="f-date" type="date"></div>
+    </div>
+    <div class="field"><label for="f-status">Status</label>
+      <select id="f-status"><option value="draft">Draft — tidak tampil di website</option><option value="published">Published — tampil di website</option></select>
+    </div>
+    <div class="field"><label for="f-excerpt">Ringkasan (excerpt)</label><textarea id="f-excerpt" rows="2"></textarea></div>
+    <div class="field"><label for="f-body">Isi Artikel</label><textarea id="f-body" rows="9" placeholder="Tulis paragraf di sini. Pisahkan antar-paragraf dengan satu baris kosong."></textarea></div>
+    <div class="foot">
+      <button id="btn-cancel-article" class="btn btn-ghost" type="button">Batal</button>
+      <button class="btn btn-gold" type="submit">Simpan Artikel</button>
+    </div>
+  </form>
+</div>
+
+<!-- ===== MODAL LAYANAN ===== -->
+<div id="service-modal" class="modal-back" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+  <form id="service-form" class="modal">
+    <h2 id="service-modal-title">Layanan Baru</h2>
+    <div class="field"><label for="s-title">Judul Layanan *</label><input id="s-title" type="text" required placeholder="mis. Tax Planning"></div>
+    <div class="field"><label for="s-icon">Ikon</label>
+      <select id="s-icon">
+        <option value="shield">shield — perisai (audit)</option>
+        <option value="chart">chart — grafik (planning)</option>
+        <option value="scale">scale — timbangan (hukum)</option>
+        <option value="doc">doc — dokumen (SPT)</option>
+        <option value="grad">grad — topi wisuda (training)</option>
+        <option value="brief">brief — tas kerja (umum)</option>
+      </select>
+    </div>
+    <div class="field"><label for="s-short">Deskripsi Singkat</label><textarea id="s-short" rows="2"></textarea></div>
+    <div class="field"><label for="s-desc">Deskripsi Lengkap</label><textarea id="s-desc" rows="4"></textarea></div>
+    <div class="foot">
+      <button id="btn-cancel-service" class="btn btn-ghost" type="button">Batal</button>
+      <button class="btn btn-gold" type="submit">Simpan Layanan</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/cms.js"></script>
+</body>
+</html>

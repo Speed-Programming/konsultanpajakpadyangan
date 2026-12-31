@@ -1,0 +1,10 @@
+node_modules/
+_site/
+*.local
+.DS_Store
+
+# Backend masa depan (jangan commit database produksi)
+server/*.db
+server/*.sqlite
+server/*.sqlite3
+.env
