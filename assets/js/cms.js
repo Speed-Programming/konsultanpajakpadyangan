@@ -68,8 +68,14 @@
     var titles = { dashboard: "Dashboard", artikel: "Artikel", layanan: "Layanan", pesan: "Pesan Masuk", pengaturan: "Pengaturan Situs" };
     $("#page-title").textContent = titles[page] || "Dashboard";
   }
-  $$(".side-link").forEach(function (a) {
-    a.addEventListener("click", function () { location.hash = a.dataset.page; });
+  $$(".side-link[data-page]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); location.hash = a.dataset.page; });
+  });
+  $$(".modal-back").forEach(function (b) {
+    b.addEventListener("click", function (e) { if (e.target === b) b.classList.remove("open"); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") $$(".modal-back.open").forEach(function (b) { b.classList.remove("open"); });
   });
   window.addEventListener("hashchange", function () { showPage(currentPage()); });
 
