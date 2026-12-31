@@ -22,9 +22,10 @@
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".main-nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () { nav.classList.toggle("open"); });
+    toggle.setAttribute("aria-expanded", nav.classList.contains("open") ? "true" : "false");
+    toggle.addEventListener("click", function () { nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", nav.classList.contains("open") ? "true" : "false"); });
     nav.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () { nav.classList.remove("open"); });
+      a.addEventListener("click", function () { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); });
     });
   }
   var page = document.body.dataset.page || "";
@@ -101,7 +102,21 @@
       PTC.Store.addMessage(msg);
       form.reset();
       var note = document.getElementById("form-note");
-      if (note) { note.textContent = "Terima kasih, " + msg.name + "! Pesan Anda tersimpan (demo). Tim kami akan menghubungi Anda. Untuk respons cepat, hubungi via WhatsApp."; note.hidden = false; }
+      if (note) {
+        var siteWa = "";
+        try { siteWa = PTC.Store.getSite().wa || ""; } catch (e) {}
+        note.textContent = "";
+        note.appendChild(document.createTextNode("Terima kasih, " + msg.name + "! Pesan Anda tersimpan (demo). Tim kami akan menghubungi Anda. Untuk respons cepat, "));
+        if (siteWa) {
+          var waA = document.createElement("a");
+          waA.href = "https://wa.me/" + siteWa + "?text=" + encodeURIComponent("Halo PTC, saya " + msg.name + ". " + msg.topic + ": " + msg.message);
+          waA.target = "_blank"; waA.rel = "noopener"; waA.textContent = "kirim pesan ini via WhatsApp";
+          waA.style.fontWeight = "700"; waA.style.textDecoration = "underline"; waA.style.textUnderlineOffset = "3px";
+          note.appendChild(waA);
+          note.appendChild(document.createTextNode("."));
+        } else { note.appendChild(document.createTextNode("hubungi via WhatsApp.")); }
+        note.hidden = false;
+      }
     });
   }
 
