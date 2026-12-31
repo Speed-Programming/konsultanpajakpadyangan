@@ -82,9 +82,9 @@
   var svcHost = document.getElementById("services-detail");
   if (svcHost) {
     var services = PTC.Store.getServices();
-    svcHost.innerHTML = services.map(function (s) {
+    svcHost.innerHTML = services.map(function (s, i) {
       return '<article class="service-card" id="' + PTC.esc(s.slug) + '">' +
-        (s.image ? '<img class="service-img' + (/\.jpe?g$/i.test(s.image) ? ' photo' : '') + '" src="' + PTC.esc(s.image) + '" alt="' + PTC.esc(s.title) + '" loading="lazy">' : '<div class="service-icon">' + (ICONS[s.icon] || ICONS.brief || "") + '</div>') +
+        '<span class="service-index">' + ("0" + (i + 1)).slice(-2) + '</span>' + (s.image ? '<img class="service-img' + (/\.jpe?g$/i.test(s.image) ? ' photo' : '') + '" src="' + PTC.esc(s.image) + '" alt="' + PTC.esc(s.title) + '" loading="lazy">' : '<div class="service-icon">' + (ICONS[s.icon] || ICONS.brief || "") + '</div>') +
         '<h3>' + PTC.esc(s.title) + '</h3><p>' + PTC.esc(s.desc) + '</p>' +
         '<p style="margin-top:.6rem">' + PTC.esc(s.short) + '</p>' +
         '<a class="card-link" href="kontak.html">Konsultasikan Kebutuhan Ini</a></article>';
