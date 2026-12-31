@@ -4,6 +4,17 @@ Desain ulang ini menggantikan gaya lama (navy + emas, gradasi, kartu
 rounded melayang) yang terasa generik. Arahnya diambil dari pola yang
 terbukti dipakai firma profesional nyata — bukan dari tebakan.
 
+## Revisi pola pikir: nol radius, tanpa kotak kartu
+
+Putaran desain sebelumnya masih memakai logika "kartu" (kotak
+berborder + radius kecil) — itu yang terasa generik. Revisi ini
+menghapusnya: tidak ada satu pun sudut membulat di situs maupun CMS.
+Layanan, langkah proses, dan artikel bukan lagi kartu, melainkan
+**kolom editorial terbuka** yang dipisah garis atas (2px tinta) dan
+whitespace; tombol adalah label mono uppercase sekotak formulir;
+band putih antar-seksi dihapus agar halaman mengalir sebagai satu
+kertas ledger dengan aturan seksi bernomor.
+
 ## Referensi yang dipakai (sumber asli, bisa dibuka)
 
 | Referensi | Yang diambil |
@@ -26,7 +37,7 @@ terbukti dipakai firma profesional nyata — bukan dari tebakan.
 - **Tipografi:** Archivo (judul & isi, 700–800 untuk judul), IBM Plex
   Mono (label, tanggal, angka, tenggat — nuansa dokumen/buku besar),
   Newsreader italic hanya untuk aksen kata di hero & kutipan.
-- **Bentuk:** radius 3px, border 1px hairline, tanpa bayangan
+- **Bentuk:** radius **0 di semua elemen**, tanpa bayangan
   melayang, tanpa pill, tanpa emoji/simbol dekoratif. Tombol kotak
   tegas; hover hanya ganti warna.
 - **Komposisi:** hero kertas dengan tipografi besar + foto kantor
