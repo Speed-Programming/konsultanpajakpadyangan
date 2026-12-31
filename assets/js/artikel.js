@@ -57,13 +57,14 @@
       detailHost.innerHTML = '<div class="empty-state"><strong>Artikel tidak ditemukan.</strong><br><a href="artikel.html">← Kembali ke daftar artikel</a></div>';
     } else {
       document.title = article.title + " — PTC";
+      var readMins = Math.max(1, Math.ceil(article.body.join(" ").split(/\s+/).length / 180));
       var related = PTC.Store.getArticles().filter(function (a) {
         return a.slug !== article.slug && a.status === "published" && a.category === article.category;
       }).slice(0, 2);
       detailHost.innerHTML =
         '<span class="tag">' + PTC.esc(article.category) + '</span>' +
         '<h1>' + PTC.esc(article.title) + '</h1>' +
-        '<div class="meta"><span>' + PTC.formatDate(article.date) + '</span><span>·</span><span>Tim PTC</span></div>' +
+        '<div class="meta"><span>' + PTC.formatDate(article.date) + '</span><span>·</span><span>Tim PTC</span><span>·</span><span>' + readMins + ' menit baca</span></div>' +
         (/\.jpe?g$/i.test(article.image || "") ? '<img class="article-hero-img" src="' + PTC.esc(article.image) + '" alt="' + PTC.esc(article.title) + '">' : "") +
         '<div class="article-content">' +
           article.body.map(function (p) { return "<p>" + PTC.esc(p) + "</p>"; }).join("") +
