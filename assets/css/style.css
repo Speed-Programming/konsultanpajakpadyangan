@@ -181,9 +181,15 @@ h4{font-size:1rem}
 .toolbar input,.toolbar select{padding:.7rem .95rem;border:1px solid var(--ink-2);border-radius:0;background:#fff;font-family:inherit;font-size:.92rem;min-width:220px;color:var(--ink)}
 .toolbar input{flex:1}
 .toolbar input:focus,.toolbar select:focus{border-color:var(--ink);outline:2px solid rgba(166,43,31,.22);outline-offset:1px}
-.empty-state{text-align:center;padding:3rem 1rem;color:var(--muted);background:transparent;border:1px dashed var(--line-dark);border-radius:0;border-top:3px solid var(--accent);border-radius:0;padding:2.3rem;color:#F5F1E6;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between}
-.cta-banner h2{color:#fff;font-size:clamp(1.4rem,2.4vw,1.75rem)}
-.cta-banner p{color:#B4BFC9;max-width:52ch}
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--muted);background:#fff;border:1px dashed var(--line-dark);border-top:3px solid var(--accent)}
+/* Panel CTA: navy tegas (satu-satunya permukaan gelap selain footer) —
+   teks putih/pucatnya HANYA sah di atas navy ini (kontras terverifikasi). */
+.cta-banner{background:var(--navy);border-top:3px solid var(--accent);padding:2.3rem;color:var(--paper);display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between}
+.cta-banner .eyebrow{display:flex;font-size:.78rem;color:#F5D5CE;margin-bottom:.55rem}
+.cta-banner h2{color:#fff;font-size:var(--text-h2);line-height:1.15;margin-bottom:.6rem}
+.cta-banner p{color:#C9D6E8;max-width:52ch;font-size:1.02rem}
+.cta-banner .btn{min-height:48px;padding:.9rem 1.55rem}
+.cta-banner :focus-visible,.site-footer :focus-visible{outline-color:#fff}
 
 /* ---------- Footer ---------- */
 .site-footer{background:var(--navy-950);border-top:3px solid var(--accent);color:#9AA6B1;padding:54px 0 88px}
