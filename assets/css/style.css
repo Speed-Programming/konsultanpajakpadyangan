@@ -80,13 +80,13 @@ h4{font-size:1rem}
 .brand{display:flex;align-items:center;gap:.75rem}
 .brand-mark{width:42px;height:42px;border-radius:0;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:.98rem;letter-spacing:.03em}
 .brand-text strong{display:block;font-family:var(--font-display);font-size:.98rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);line-height:1.1}
-.brand-text span{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.brand-text span{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .main-nav{display:flex;align-items:center;gap:1.55rem}
 .main-nav a{font-family:var(--font-mono);font-weight:500;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);padding:.55rem .05rem;border-bottom:2px solid transparent}
 .main-nav a:hover{color:var(--ink);border-bottom-color:var(--line-dark)}
 .main-nav a.active{color:var(--accent);border-bottom-color:var(--accent)}
 .header-cta{display:flex;align-items:center;gap:.7rem}
-.nav-toggle{display:none;background:none;border:1px solid var(--line-dark);border-radius:0;padding:.5rem .8rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line-dark);border-radius:0;padding:.5rem .8rem;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 
 /* ---------- Hero: kertas ledger, tipografi dulu ---------- */
 .hero{background:var(--paper);color:var(--ink);padding:76px 0 64px;border-bottom:1px solid var(--line)}
@@ -99,7 +99,7 @@ h4{font-size:1rem}
 .hero-note svg{display:none}
 .hero-photo{grid-column:1/-1;margin:0}
 .hero-photo img{width:100%;height:190px;object-fit:cover;border:1px solid var(--line-dark)}
-.hero-photo figcaption{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:.5rem}
+.hero-photo figcaption{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:.5rem}
 /* Statistik sebagai baris tabel buku besar, bukan kartu kaca */
 .hero-stats{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
 .stat-card{border-bottom:1px solid var(--line);padding:1.05rem .4rem 1rem 0;background:transparent}
@@ -110,7 +110,7 @@ h4{font-size:1rem}
 
 /* ---------- Trust bar & tenggat ---------- */
 .trust-bar{background:var(--paper-2);border-bottom:1px solid var(--line)}
-.trust-inner{display:flex;flex-wrap:wrap;gap:.7rem 2.2rem;justify-content:center;padding:.85rem 0;font-family:var(--font-mono);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.trust-inner{display:flex;flex-wrap:wrap;gap:.7rem 2.2rem;justify-content:center;padding:.85rem 0;font-family:var(--font-mono);font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .trust-inner span{display:inline-flex;align-items:center;gap:.5rem}
 .trust-inner svg{width:13px;height:13px;color:var(--accent)}
 .deadlines{background:var(--white);border-bottom:1px solid var(--line)}
@@ -130,10 +130,10 @@ h4{font-size:1rem}
 .service-icon svg{width:30px;height:30px}
 .service-card h3{font-size:1.12rem;font-weight:700;margin-bottom:.5rem}
 .service-card p{color:var(--muted);font-size:.94rem;flex:1}
-.service-card .card-link{margin-top:1.05rem;font-family:var(--font-mono);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);display:inline-flex;gap:.4rem;align-items:center;font-size:.74rem;padding:.35rem 0}
+.service-card .card-link{margin-top:1.05rem;font-family:var(--font-mono);font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);display:inline-flex;gap:.4rem;align-items:center;font-size:.75rem;padding:.35rem 0}
 .service-card .card-link svg{width:15px;height:15px;color:var(--accent)}
 .service-card .card-link:hover{color:var(--accent)}
-.tag{display:inline-block;font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid var(--line-dark);color:var(--accent);padding:.3rem .55rem;border-radius:0;margin-bottom:.7rem}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid var(--line-dark);color:var(--accent);padding:.3rem .55rem;border-radius:0;margin-bottom:.7rem}
 
 /* ---------- Tentang / split ---------- */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
@@ -141,10 +141,10 @@ h4{font-size:1rem}
 .split p{max-width:62ch}
 .about-visual{background:var(--navy);border-radius:0;border-top:3px solid var(--accent);padding:1.7rem;color:#F5F1E6}
 .about-visual blockquote{font-family:var(--font-serif);font-style:italic;font-size:1.42rem;line-height:1.38;font-weight:500}
-.about-visual cite{display:block;margin-top:1.1rem;font-style:normal;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#C7BBA0}
+.about-visual cite{display:block;margin-top:1.1rem;font-style:normal;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#C7BBA0}
 .about-visual .mini-stats{display:flex;gap:2rem;margin-top:1.6rem;border-top:1px solid rgba(250,248,242,.25);padding-top:1.1rem}
 .about-visual .mini-stats div strong{display:block;font-family:var(--font-display);font-weight:800;font-size:1.55rem;color:#fff}
-.about-visual .mini-stats div span{font-family:var(--font-mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:#A9B4BF}
+.about-visual .mini-stats div span{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#A9B4BF}
 .check-list{list-style:none;display:grid;gap:.75rem;margin-top:1.2rem}
 .check-list li{display:flex;gap:.65rem;align-items:flex-start;color:var(--ink-2);font-size:.98rem;line-height:1.6}
 .check-list svg{width:17px;height:17px;color:var(--accent);flex:none;margin-top:4px}
@@ -161,7 +161,7 @@ h4{font-size:1rem}
 .article-card:hover .article-body h3{color:var(--accent)}
 .article-cover{height:165px;background:var(--navy);position:relative;display:grid;place-items:center;color:#C7BBA0}
 .article-cover svg{width:40px;height:40px;opacity:.85}
-.article-cover .cat{position:absolute;top:.8rem;left:.8rem;background:var(--paper);border:1px solid var(--line-dark);color:var(--ink);font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .55rem;border-radius:0;z-index:1}
+.article-cover .cat{position:absolute;top:.8rem;left:.8rem;background:var(--paper);border:1px solid var(--line-dark);color:var(--ink);font-family:var(--font-mono);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .55rem;border-radius:0;z-index:1}
 .article-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .article-cover img.contain{object-fit:contain;padding:16px}
 .article-hero-img{width:100%;max-height:340px;object-fit:cover;border-radius:0;border:1px solid var(--line-dark);margin-bottom:1.2rem}
@@ -175,7 +175,7 @@ h4{font-size:1rem}
 .article-body time{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .article-body h3{font-size:1.06rem;font-weight:700;line-height:1.3;margin:.5rem 0 .5rem}
 .article-body p{color:var(--muted);font-size:.92rem;flex:1}
-.article-body .card-link{margin-top:1rem;font-family:var(--font-mono);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;padding:.35rem 0;color:var(--ink)}
+.article-body .card-link{margin-top:1rem;font-family:var(--font-mono);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem;padding:.35rem 0;color:var(--ink)}
 .article-body .card-link:hover{color:var(--accent)}
 .toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem}
 .toolbar input,.toolbar select{padding:.7rem .95rem;border:1px solid var(--ink-2);border-radius:0;background:#fff;font-family:inherit;font-size:.92rem;min-width:220px;color:var(--ink)}
@@ -220,7 +220,7 @@ h4{font-size:1rem}
 /* ---------- Form ---------- */
 .form-card{background:#fff;border:1px solid var(--ink);padding:1.8rem}
 .field{margin-bottom:1rem}
-.field label{display:block;font-family:var(--font-mono);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;color:var(--ink)}
+.field label{display:block;font-family:var(--font-mono);font-weight:600;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;color:var(--ink)}
 .field input,.field textarea,.field select{width:100%;padding:.72rem .95rem;border:1px solid var(--line-dark);border-radius:0;font-family:inherit;font-size:.95rem;background:var(--paper);color:var(--ink)}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--ink);outline:2px solid rgba(166,43,31,.22);outline-offset:1px}
 .info-card{background:var(--navy);border-radius:0;padding:1.8rem;color:#E8E4D8}
