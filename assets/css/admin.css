@@ -1,5 +1,5 @@
 /* PTC CMS — prototype dummy (localStorage). Nanti diganti API Bun+SQLite. */
-:root{--navy-900:#0B1F3A;--navy-800:#10294E;--gold:#A62B1F;--gold-2:#E0A08F;--paper:#F1EFE9;--line:#E0DCCF;--muted:#5B6B80;--ink:#16202E;--green:#12805C;--red:#B3261E;--radius:0}
+:root{--navy-900:#0B1F3A;--navy-800:#10294E;--gold:#A62B1F;--gold-2:#E0A08F;--paper:#F1EFE9;--line:#E0DCCF;--muted:#5B6B80;--ink:#16202E;--green:#0C6240;--red:#B3261E;--radius:0}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Archivo",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.55}
 a{color:inherit;text-decoration:none}
@@ -13,10 +13,10 @@ h1,h2,h3{font-family:"Archivo",sans-serif;color:var(--navy-900)}
 .login-card h1{font-size:1.5rem;margin-bottom:.3rem}
 .login-card p{color:var(--muted);font-size:.9rem;margin-bottom:1.4rem}
 .field{margin-bottom:1rem}
-.field label{display:block;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem;color:var(--navy-900)}
+.field label{display:block;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem;color:var(--navy-900)}
 .field input,.field textarea,.field select{width:100%;padding:.7rem .9rem;border:1px solid var(--line);border-radius:0;font-family:inherit;font-size:.95rem;background:#FBFAF6}
 .field input:focus,.field textarea:focus{outline:2px solid var(--gold);border-color:transparent}
-.btn{display:inline-flex;align-items:center;gap:.5rem;font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;padding:.7rem 1.3rem;border-radius:0;font-weight:700;font-size:.9rem;border:1px solid transparent;transition:.2s}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-family:"IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;padding:.7rem 1.3rem;border-radius:0;font-weight:700;font-size:.9rem;border:1px solid transparent;transition:.2s}
 .btn-gold{background:var(--gold);color:#ffffff}
 .btn-gold:hover{background:var(--gold-2)}
 .btn-navy{background:var(--navy-900);color:#fff}
@@ -36,9 +36,9 @@ h1,h2,h3{font-family:"Archivo",sans-serif;color:var(--navy-900)}
 .sidebar .brand .mark{width:40px;height:40px;border-radius:0;background:rgba(255,255,255,.08);color:var(--gold-2);display:grid;place-items:center;font-family:"Archivo",sans-serif;font-weight:700}
 .sidebar .brand strong{color:#fff;display:block;font-size:.95rem}
 .sidebar .brand span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
-.side-link{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-radius:0;font-weight:600;font-size:.92rem;color:#C9D6E8}
+.side-link{display:flex;align-items:center;gap:.7rem;min-height:44px;padding:.65rem .8rem;border-radius:0;font-weight:600;font-size:.92rem;color:#C9D6E8}
 .side-link:hover{background:rgba(255,255,255,.07);color:#fff}
-.side-link.active{background:var(--gold);color:#071426}
+.side-link.active{background:var(--gold);color:#ffffff}
 .side-link svg{width:19px;height:19px;flex:none}
 .sidebar .spacer{flex:1}
 .sidebar .badge-demo{font-size:.72rem;background:rgba(201,162,39,.2);color:var(--gold-2);border:1px dashed var(--gold);border-radius:0;padding:.5rem .7rem;margin:.6rem}
@@ -56,10 +56,10 @@ h1,h2,h3{font-family:"Archivo",sans-serif;color:var(--navy-900)}
 .bar{flex:1;background:linear-gradient(180deg,var(--gold-2),var(--gold));border-radius:0;min-height:8px;position:relative}
 .bar span{position:absolute;bottom:-1.4rem;left:50%;transform:translateX(-50%);font-size:.7rem;color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
-th{text-align:left;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.6rem .5rem;border-bottom:1px solid var(--line)}
+th{text-align:left;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.6rem .5rem;border-bottom:1px solid var(--line)}
 td{padding:.7rem .5rem;border-bottom:1px solid #F0EDE2;vertical-align:top}
 tr:hover td{background:#FBFAF6}
-.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .6rem;border-radius:0;color:var(--green)}
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .6rem;border-radius:0;color:var(--green)}
 .pill-draft{background:#F5E8E2;color:#7A5F0E}
 .pill-unread{background:#E8EEF7;color:var(--navy-800)}
 .row-actions{display:flex;gap:.4rem;flex-wrap:wrap}

@@ -33,10 +33,15 @@
   });
 
   /* ---------- Reveal on scroll ---------- */
-  var io = new IntersectionObserver(function (entries) {
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  }, { threshold: 0.12 }) : null;
+  function watchReveals(scope) {
+    (scope || document).querySelectorAll(".reveal").forEach(function (el) {
+      if (io) { el.classList.add("reveal-init"); io.observe(el); } else { el.classList.add("visible"); }
+    });
+  }
+  watchReveals(document);
 
   /* ---------- Render dinamis dari Store (homepage) ---------- */
   function renderServices() {
@@ -46,12 +51,12 @@
     host.innerHTML = services.map(function (s, i) {
       return '<article class="service-card reveal">' +
         '<span class="service-index">' + ("0" + (i + 1)).slice(-2) + '</span>' + (s.image ? '<img class="service-img' + (/\.jpe?g$/i.test(s.image) ? ' photo' : '') + '" src="' + PTC.esc(s.image) + '" alt="' + PTC.esc(s.title) + '" loading="lazy">' : '<div class="service-icon">' + (ICONS[s.icon] || ICONS.brief) + '</div>') +
-        '<h3>' + PTC.esc(s.title) + '</h3>' +
+        '<h3><a href="layanan.html#' + PTC.esc(s.slug) + '">' + PTC.esc(s.title) + '</a></h3>' +
         '<p>' + PTC.esc(s.short) + '</p>' +
         '<a class="card-link" href="layanan.html#' + PTC.esc(s.slug) + '">Selengkapnya ' + ICONS.arrow + '</a>' +
         '</article>';
     }).join("");
-    host.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    watchReveals(host);
   }
 
   function renderLatest() {
@@ -61,13 +66,13 @@
       .sort(function (a, b) { return b.date.localeCompare(a.date); }).slice(0, 3);
     host.innerHTML = published.map(function (a) {
       return '<article class="article-card reveal">' +
-        '<div class="article-cover">' + (a.image ? '<img class="' + (/\.png$/i.test(a.image) ? 'contain' : '') + '" src="' + PTC.esc(a.image) + '" alt="" loading="lazy">' : ICONS.article) + '<span class="cat">' + PTC.esc(a.category) + '</span></div>' +
+        '<a class="article-cover" href="artikel-detail.html?slug=' + encodeURIComponent(a.slug) + '">' + (a.image ? '<img class="' + (/\.png$/i.test(a.image) ? 'contain' : '') + '" src="' + PTC.esc(a.image) + '" alt="" loading="lazy">' : ICONS.article) + '<span class="cat">' + PTC.esc(a.category) + '</span></a>' +
         '<div class="article-body"><time>' + PTC.formatDate(a.date) + '</time>' +
-        '<h3>' + PTC.esc(a.title) + '</h3><p>' + PTC.esc(a.excerpt) + '</p>' +
+        '<h3><a href="artikel-detail.html?slug=' + encodeURIComponent(a.slug) + '">' + PTC.esc(a.title) + '</a></h3><p>' + PTC.esc(a.excerpt) + '</p>' +
         '<a class="card-link" href="artikel-detail.html?slug=' + encodeURIComponent(a.slug) + '">Baca Selengkapnya</a></div>' +
         '</article>';
     }).join("");
-    host.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    watchReveals(host);
   }
 
   function applySite() {

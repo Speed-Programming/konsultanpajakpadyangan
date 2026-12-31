@@ -36,9 +36,9 @@
       }
       listHost.innerHTML = filtered.map(function (a) {
         return '<article class="article-card">' +
-          '<div class="article-cover">' + (a.image ? '<img class="' + (/\.png$/i.test(a.image) ? 'contain' : '') + '" src="' + PTC.esc(a.image) + '" alt="" loading="lazy">' : (ICONS.article || "")) + '<span class="cat">' + PTC.esc(a.category) + '</span></div>' +
+          '<a class="article-cover" href="artikel-detail.html?slug=' + encodeURIComponent(a.slug) + '">' + (a.image ? '<img class="' + (/\.png$/i.test(a.image) ? 'contain' : '') + '" src="' + PTC.esc(a.image) + '" alt="" loading="lazy">' : (ICONS.article || "")) + '<span class="cat">' + PTC.esc(a.category) + '</span></a>' +
           '<div class="article-body"><time>' + PTC.formatDate(a.date) + '</time>' +
-          '<h3>' + PTC.esc(a.title) + '</h3><p>' + PTC.esc(a.excerpt) + '</p>' +
+          '<h3><a href="artikel-detail.html?slug=' + encodeURIComponent(a.slug) + '">' + PTC.esc(a.title) + '</a></h3><p>' + PTC.esc(a.excerpt) + '</p>' +
           '<a class="card-link" href="artikel-detail.html?slug=' + encodeURIComponent(a.slug) + '">Baca Selengkapnya</a></div>' +
           '</article>';
       }).join("");
@@ -73,7 +73,7 @@
         (related.length ? '<h2 style="margin:2.4rem 0 1rem;font-size:1.4rem">Artikel Terkait</h2><div class="grid-2">' +
           related.map(function (r) {
             return '<article class="article-card"><div class="article-body"><time>' + PTC.formatDate(r.date) + '</time>' +
-              '<h3>' + PTC.esc(r.title) + '</h3><p>' + PTC.esc(r.excerpt) + '</p>' +
+              '<h3><a href="artikel-detail.html?slug=' + encodeURIComponent(r.slug) + '">' + PTC.esc(r.title) + '</a></h3><p>' + PTC.esc(r.excerpt) + '</p>' +
               '<a class="card-link" href="artikel-detail.html?slug=' + encodeURIComponent(r.slug) + '">Baca Selengkapnya</a></div></article>';
           }).join("") + '</div>' : "");
     }
