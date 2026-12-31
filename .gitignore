@@ -2,6 +2,7 @@ node_modules/
 _site/
 *.local
 .DS_Store
+image-search/  # folder unduhan sementara, jangan commit
 
 # Backend masa depan (jangan commit database produksi)
 server/*.db
